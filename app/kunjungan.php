@@ -17,6 +17,10 @@ function jadwal_aktif_options(?int $includeId = null): array
 
 function simpan_kunjungan(?int $id, int $pasienId, int $jadwalId, string $tanggal, string $keluhan, int $petugasId): array
 {
+    if ($id === null && $tanggal === date('Y-m-d') && substr($jadwal['jam_selesai'], 0, 5) <= date('H:i')) {
+        throw new RuntimeException('Jadwal praktik pada hari ini sudah berakhir. Pilih tanggal lain.');
+    }
+
     if (!valid_date($tanggal)) {
         throw new RuntimeException('Format tanggal kunjungan tidak valid.');
     }

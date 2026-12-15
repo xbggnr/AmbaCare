@@ -2,8 +2,10 @@
 
 require_once __DIR__ . '/../app/bootstrap.php';
 
-$user = require_login();
-$errors = [];
+$user = require_login_any();
+$isPasien = ($user['role'] ?? '') === 'pasien';
+$backUrl  = $isPasien ? 'portal/dashboard.php' : 'dashboard.php';
+$backRoot = $isPasien ? 'Portal pasien' : 'Ruang kerja';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
@@ -38,7 +40,7 @@ $layoutMode = 'app';
 $pageTitle = 'Ganti password - ' . APP_NAME;
 $activeNav = '';
 $breadcrumbs = [
-    ['label' => 'Ruang kerja', 'url' => 'dashboard.php'],
+    ['label' => $backRoot, 'url' => $backUrl],
     ['label' => 'Akun'],
     ['label' => 'Ganti password'],
 ];

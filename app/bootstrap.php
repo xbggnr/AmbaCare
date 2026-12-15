@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/kunjungan.php';
 require_once __DIR__ . '/config.php';
 
 date_default_timezone_set('Asia/Jakarta');

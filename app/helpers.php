@@ -125,7 +125,7 @@ function current_user(): ?array
     return $_SESSION['user'] ?? null;
 }
 
-function require_login(): array
+function require_login_any(): array
 {
     $sessionUser = current_user();
     if (!$sessionUser || empty($sessionUser['id'])) {
@@ -151,6 +151,38 @@ function require_login(): array
     ];
 
     return $_SESSION['user'];
+}
+
+function require_login(): array
+{
+    $user = require_login_any();
+    if (($user['role'] ?? '') === 'pasien') {
+        redirect('portal/dashboard.php');
+    }
+    return $user;
+}
+
+function current_pasien(): ?array
+{
+    $user = current_user();
+    if (!$user || ($user['role'] ?? '') !== 'pasien') {
+        return null;
+    }
+    $row = query('SELECT * FROM pasien WHERE user_id = ?', [(int) $user['id']])->fetch();
+    return $row ?: null;
+}
+
+function require_pasien(bool $allowIncomplete = false): array
+{
+    $user = require_login_any();
+    if (($user['role'] ?? '') !== 'pasien') {
+        redirect('dashboard.php');
+    }
+    if (!$allowIncomplete && current_pasien() === null) {
+        flash('warning', 'Silakan lengkapi data diri Anda terlebih dahulu.');
+        redirect('portal/profil.php');
+    }
+    return $user;
 }
 
 function is_admin(): bool

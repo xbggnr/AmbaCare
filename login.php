@@ -3,7 +3,8 @@
 require_once __DIR__ . '/app/bootstrap.php';
 
 if (current_user() !== null) {
-    redirect('dashboard.php');
+    $u = current_user();
+    redirect(($u['role'] ?? '') === 'pasien' ? 'portal/dashboard.php' : 'dashboard.php');
 }
 
 $error = '';
@@ -32,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'role' => $account['role'],
             ];
             flash('success', 'Selamat datang, ' . $account['nama'] . '.');
-            redirect('dashboard.php');
+            redirect($account['role'] === 'pasien' ? 'portal/dashboard.php' : 'dashboard.php');
         }
 
         $error = 'Username atau password salah.';
@@ -55,7 +56,7 @@ require __DIR__ . '/app/layout/header.php';
         </div>
 
         <h1 class="h3 fw-bold mb-1">Masuk ke <?= e(APP_NAME) ?></h1>
-        <p class="text-muted small mb-4">Akses untuk petugas dan admin klinik.</p>
+        <p class="text-muted small mb-4">Akses untuk pasien, petugas, dan admin klinik.</p>
 
         <?php if ($flash): ?>
             <div class="alert alert-<?= e($flash['type']) ?> py-2 px-3 small mb-3" role="alert">
@@ -73,36 +74,30 @@ require __DIR__ . '/app/layout/header.php';
             <?= csrf_field() ?>
             <div class="mb-3">
                 <label for="username" class="form-label fw-medium small text-navy">Nama pengguna</label>
-                <input type="text"
-                       class="form-control"
-                       id="username"
-                       name="username"
-                       value="<?= e($username) ?>"
-                       placeholder="Masukkan username"
-                       autocomplete="username"
-                       required
-                       autofocus>
+                <input type="text" class="form-control" id="username" name="username"
+                       value="<?= e($username) ?>" placeholder="Masukkan username"
+                       autocomplete="username" required autofocus>
                 <div class="invalid-feedback">Username wajib diisi.</div>
             </div>
 
             <div class="mb-4">
                 <label for="password" class="form-label fw-medium small text-navy">Kata sandi</label>
-                <input type="password"
-                       class="form-control"
-                       id="password"
-                       name="password"
-                       placeholder="Masukkan kata sandi"
-                       autocomplete="current-password"
-                       required>
+                <input type="password" class="form-control" id="password" name="password"
+                       placeholder="Masukkan kata sandi" autocomplete="current-password" required>
                 <div class="invalid-feedback">Kata sandi wajib diisi.</div>
             </div>
 
             <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">Masuk</button>
         </form>
 
-        <a href="<?= e(url('index.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">
-            ‹ Kembali ke beranda
-        </a>
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="<?= e(url('index.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">
+                &lsaquo; Kembali ke beranda
+            </a>
+            <a href="<?= e(url('register.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">
+                Belum punya akun? Daftar
+            </a>
+        </div>
     </div>
 </div>
 <?php require __DIR__ . '/app/layout/footer.php'; ?>

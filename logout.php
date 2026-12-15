@@ -3,8 +3,9 @@
 require_once __DIR__ . '/app/bootstrap.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    if (current_user() !== null) {
-        redirect('dashboard.php');
+    $u = current_user();
+    if ($u !== null) {
+        redirect(($u['role'] ?? '') === 'pasien' ? 'portal/dashboard.php' : 'dashboard.php');
     }
     redirect('login.php');
 }

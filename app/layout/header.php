@@ -7,13 +7,30 @@ $breadcrumbs = $breadcrumbs ?? [];
 $authUser = current_user();
 $flash = pull_flash();
 
-$navItems = [
-    ['key' => 'dashboard', 'num' => '01', 'label' => 'Dashboard', 'url' => 'dashboard.php'],
-    ['key' => 'pasien', 'num' => '02', 'label' => 'Pasien', 'url' => 'pasien/index.php'],
-    ['key' => 'dokter', 'num' => '03', 'label' => 'Dokter', 'url' => 'dokter/index.php'],
-    ['key' => 'jadwal', 'num' => '04', 'label' => 'Jadwal Praktik', 'url' => 'jadwal/index.php'],
-    ['key' => 'kunjungan', 'num' => '05', 'label' => 'Kunjungan', 'url' => 'kunjungan/index.php'],
-];
+// Nav sadar-role
+$userRole = $authUser['role'] ?? '';
+
+if ($userRole === 'pasien') {
+    $navItems = [
+        ['key' => 'dashboard', 'num' => '01', 'label' => 'Dashboard',       'url' => 'portal/dashboard.php'],
+        ['key' => 'jadwal',    'num' => '02', 'label' => 'Jadwal Dokter',   'url' => 'portal/jadwal.php'],
+        ['key' => 'ajukan',    'num' => '03', 'label' => 'Ajukan Kunjungan', 'url' => 'portal/ajukan.php'],
+        ['key' => 'riwayat',   'num' => '04', 'label' => 'Riwayat',         'url' => 'portal/riwayat.php'],
+        ['key' => 'profil',    'num' => '05', 'label' => 'Data Diri',       'url' => 'portal/profil.php'],
+    ];
+    $sectionLabel = 'Portal pasien';
+    $brandHref    = 'portal/dashboard.php';
+} else {
+    $navItems = [
+        ['key' => 'dashboard', 'num' => '01', 'label' => 'Dashboard',      'url' => 'dashboard.php'],
+        ['key' => 'pasien',    'num' => '02', 'label' => 'Pasien',         'url' => 'pasien/index.php'],
+        ['key' => 'dokter',    'num' => '03', 'label' => 'Dokter',         'url' => 'dokter/index.php'],
+        ['key' => 'jadwal',    'num' => '04', 'label' => 'Jadwal Praktik', 'url' => 'jadwal/index.php'],
+        ['key' => 'kunjungan', 'num' => '05', 'label' => 'Kunjungan',      'url' => 'kunjungan/index.php'],
+    ];
+    $sectionLabel = 'Ruang kerja';
+    $brandHref    = 'dashboard.php';
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -46,9 +63,10 @@ $navItems = [
                 <a href="#darurat">Darurat</a>
             </nav>
             <?php if ($authUser): ?>
-                <a href="<?= e(url('dashboard.php')) ?>" class="btn btn-primary btn-sm px-3 fw-semibold">Dashboard</a>
+                <a href="<?= e(url($brandHref)) ?>" class="btn btn-primary btn-sm px-3 fw-semibold">Dashboard</a>
             <?php else: ?>
-                <a href="<?= e(url('login.php')) ?>" class="btn btn-primary btn-sm px-3 fw-semibold">Masuk</a>
+                <a href="<?= e(url('login.php')) ?>" class="btn btn-outline-primary btn-sm px-3 fw-semibold">Masuk</a>
+                <a href="<?= e(url('register.php')) ?>" class="btn btn-primary btn-sm px-3 fw-semibold">Daftar</a>
             <?php endif; ?>
         </div>
     </div>
@@ -58,13 +76,18 @@ $navItems = [
 <main class="min-vh-100 d-flex align-items-center justify-content-center py-4 px-3">
 <?php else: ?>
 <?php
-$roleLabel = ($authUser['role'] ?? '') === 'admin' ? 'Admin' : 'Petugas';
+$roleLabel = match($userRole) {
+    'admin'   => 'Admin',
+    'petugas' => 'Petugas',
+    'pasien'  => 'Pasien',
+    default   => 'Pengguna',
+};
 $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
 ?>
 <div class="akucare-shell">
     <aside class="akucare-sidebar d-none d-lg-flex flex-column">
         <div class="p-3 pb-2">
-            <a href="<?= e(url('dashboard.php')) ?>" class="akucare-brand text-decoration-none">
+            <a href="<?= e(url($brandHref)) ?>" class="akucare-brand text-decoration-none">
                 <span class="brand-mark" aria-hidden="true">+</span>
                 <span>
                     <span class="brand-title"><?= e(APP_NAME) ?></span>
@@ -73,12 +96,11 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
             </a>
         </div>
         <div class="px-3 pt-3 pb-2">
-            <div class="sidebar-section-label mb-2">Ruang kerja</div>
+            <div class="sidebar-section-label mb-2"><?= e($sectionLabel) ?></div>
             <nav class="nav flex-column gap-1">
                 <?php foreach ($navItems as $item): ?>
                     <a href="<?= e(url($item['url'])) ?>"
                        class="akucare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
-                        <span class="nav-num"><?= e($item['num']) ?></span>
                         <span><?= e($item['label']) ?></span>
                     </a>
                 <?php endforeach; ?>
@@ -106,7 +128,6 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
                 <?php foreach ($navItems as $item): ?>
                     <a href="<?= e(url($item['url'])) ?>"
                        class="akucare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
-                        <span class="nav-num"><?= e($item['num']) ?></span>
                         <span><?= e($item['label']) ?></span>
                     </a>
                 <?php endforeach; ?>
@@ -129,7 +150,7 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
                     <button class="btn btn-sm btn-outline-secondary px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Buka menu">
                         ☰
                     </button>
-                    <a href="<?= e(url('dashboard.php')) ?>" class="akucare-brand text-decoration-none">
+                    <a href="<?= e(url($brandHref)) ?>" class="akucare-brand text-decoration-none">
                         <span class="brand-mark brand-mark-sm" aria-hidden="true">+</span>
                         <span class="brand-title fs-6"><?= e(APP_NAME) ?></span>
                     </a>

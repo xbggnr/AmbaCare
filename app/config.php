@@ -1,7 +1,7 @@
 <?php
 
 $host = $_SERVER['HTTP_HOST'] ?? '';
-$is_local = ($host === '' || strpos($host, 'localhost') === 0 || strpos($host, '127.0.0.1') === 0);
+$is_local = ($host === '' || strpos($host, 'localhost') === 0 || strpos($host, '127.0.0.1:3307'));
 
 if (!$is_local) {
     if (file_exists(__DIR__ . '/config.hosting.php')) {
@@ -12,10 +12,10 @@ if (!$is_local) {
 }
 
 if (!defined('DB_HOST')) {
-    define('DB_HOST', $server ?? ($db_host ?? 'localhost'));
+    define('DB_HOST', $server ?? ($db_host ?? '127.0.0.1:3307'));
 }
 if (!defined('DB_NAME')) {
-    define('DB_NAME', $nama_database ?? ($db_name ?? 'akucare_clinic'));
+    define('DB_NAME', $nama_database ?? ($db_name ?? 'ambacare_clinic'));
 }
 if (!defined('DB_USER')) {
     define('DB_USER', $user ?? ($db_user ?? 'root'));
@@ -23,8 +23,11 @@ if (!defined('DB_USER')) {
 if (!defined('DB_PASS')) {
     define('DB_PASS', $password ?? ($db_pass ?? ''));
 }
-define('APP_NAME', 'AkuCare');
+define('APP_NAME', 'AmbaCare');
 define('APP_TAGLINE', 'Klinik Inklusif');
+define('CLINIC_ADDRESS', 'Jl. Ngawi Timur No. 1, Ngawi, Jawa Tengah');
+define('CLINIC_PHONE',   '(62) 821-9382-0392');
+define('CLINIC_HOURS',   'Senin - Sabtu, 08.00 - 20.00');
 
 $appRoot = str_replace('\\', '/', dirname(__DIR__));
 $docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
