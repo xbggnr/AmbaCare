@@ -98,17 +98,23 @@ require __DIR__ . '/../app/layout/header.php';
 ?>
 
 <?php if (!$isEditMode && $hasData): ?>
-    <div class="mb-3">
-        <a href="<?= e(url('portal/dashboard.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">‹ Dashboard</a>
-        <h1 class="h3 fw-bold mt-2 mb-1">Data diri</h1>
-        <p class="text-muted small mb-0">Informasi identitas Anda yang tersimpan di klinik.</p>
+    <div class="welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="doc-avatar" style="width:56px;height:56px;border-radius:16px;font-size:1.4rem;background:#fff;background-image:none;color:var(--blue-dark);"><?= e(strtoupper(substr((string) $pasien['nama'], 0, 1))) ?></div>
+            <div>
+                <div class="small opacity-75 mb-1"><i class="bi bi-person-vcard me-1"></i>Data diri</div>
+                <h1 class="h3 fw-bold mb-1"><?= e($pasien['nama']) ?></h1>
+                <p class="mb-0 opacity-75"><?= e(no_rm((int) $pasien['id'])) ?></p>
+            </div>
+        </div>
+        <a href="<?= e(url('portal/profil.php?edit=1')) ?>" class="btn btn-light-cta"><i class="bi bi-pencil me-1"></i>Edit data diri</a>
     </div>
 
     <div class="card ambacare-card" style="max-width: 720px;">
-        <div class="card-body p-4">
-            <div class="d-flex justify-content-end mb-3">
-                <a href="<?= e(url('portal/profil.php?edit=1')) ?>" class="btn btn-primary btn-sm fw-semibold">Edit data diri</a>
-            </div>
+        <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-person-vcard"></i>Informasi identitas</h2>
+        </div>
+        <div class="card-body p-3 p-md-4">
 
             <dl class="row small mb-0">
                 <dt class="col-sm-4 text-muted fw-normal">No. Rekam Medis</dt>
@@ -149,14 +155,10 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 
 <?php else: ?>
-    <div class="mb-3">
-        <?php if ($hasData): ?>
-            <a href="<?= e(url('portal/profil.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">‹ Data diri</a>
-        <?php else: ?>
-            <a href="<?= e(url('portal/dashboard.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">‹ Dashboard</a>
-        <?php endif; ?>
-        <h1 class="h3 fw-bold mt-2 mb-1"><?= e($hasData ? 'Edit data diri' : 'Lengkapi data diri') ?></h1>
-        <p class="text-muted small mb-0">
+    <div class="welcome-banner mb-4">
+        <div class="small opacity-75 mb-1"><i class="bi bi-person-vcard me-1"></i>Portal pasien</div>
+        <h1 class="h3 fw-bold mb-1"><?= e($hasData ? 'Edit data diri' : 'Lengkapi data diri') ?></h1>
+        <p class="mb-0 opacity-75">
             <?= e($hasData
                 ? 'Perbarui data diri Anda. NIK tidak dapat diubah setelah tersimpan.'
                 : 'Data ini wajib dilengkapi sebelum Anda dapat mengajukan kunjungan.') ?>
@@ -164,7 +166,10 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 
     <div class="card ambacare-card" style="max-width: 720px;">
-        <div class="card-body p-4">
+        <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-pencil-square"></i>Formulir data diri</h2>
+        </div>
+        <div class="card-body p-3 p-md-4">
             <?= render_errors($errors) ?>
 
             <form method="post" action="<?= e(url('portal/profil.php' . ($hasData ? '?edit=1' : ''))) ?>" class="needs-validation" novalidate>

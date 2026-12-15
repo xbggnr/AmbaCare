@@ -19,12 +19,19 @@ $activeNav = 'jadwal';
 $breadcrumbs = [['label' => 'Portal pasien', 'url' => 'portal/dashboard.php'], ['label' => 'Jadwal Dokter']];
 require __DIR__ . '/../app/layout/header.php';
 ?>
-<div class="mb-4">
-    <h1 class="h3 fw-bold mb-1">Jadwal praktik dokter</h1>
-    <p class="text-muted small mb-0">Jadwal dokter aktif, diurutkan berdasarkan hari dan jam.</p>
+<div class="welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div>
+        <div class="small opacity-75 mb-1"><i class="bi bi-calendar2-week me-1"></i>Portal pasien</div>
+        <h1 class="h3 fw-bold mb-1">Jadwal praktik dokter</h1>
+        <p class="mb-0 opacity-75">Jadwal dokter aktif, diurutkan berdasarkan hari dan jam.</p>
+    </div>
+    <a href="<?= e(url('portal/ajukan.php')) ?>" class="btn btn-light-cta"><i class="bi bi-plus-lg me-1"></i>Ajukan kunjungan</a>
 </div>
 
 <div class="card ambacare-card overflow-hidden">
+    <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-calendar2-week"></i>Semua jadwal aktif</h2>
+    </div>
     <div class="small text-muted d-md-none px-3 pt-2">Geser tabel untuk melihat kolom lain →</div>
     <div class="table-responsive">
         <table class="table ambacare-table mb-0">
@@ -45,12 +52,17 @@ require __DIR__ . '/../app/layout/header.php';
                 <?php else: ?>
                     <?php foreach ($schedules as $row): ?>
                         <tr>
-                            <td class="fw-medium text-navy"><?= e(hari_nama((int) $row['hari'])) ?></td>
+                            <td><span class="day-badge"><?= e(hari_nama((int) $row['hari'])) ?></span></td>
                             <td>
                                 <div><?= e(format_jam($row['jam_mulai'], $row['jam_selesai'])) ?></div>
                                 <div class="small text-muted d-md-none"><?= e($row['nama_dokter']) ?> · <?= e($row['ruangan']) ?></div>
                             </td>
-                            <td class="d-none d-md-table-cell fw-medium"><?= e($row['nama_dokter']) ?></td>
+                            <td class="d-none d-md-table-cell">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="doc-avatar" style="width:34px;height:34px;border-radius:10px;font-size:.85rem;"><?= e(strtoupper(substr(preg_replace('/^dr\.?\s*/i', '', (string) $row['nama_dokter']), 0, 1))) ?></div>
+                                    <span class="fw-medium text-navy"><?= e($row['nama_dokter']) ?></span>
+                                </div>
+                            </td>
                             <td class="d-none d-md-table-cell text-muted"><?= e($row['spesialisasi']) ?></td>
                             <td class="d-none d-md-table-cell text-muted"><?= e($row['ruangan']) ?></td>
                         </tr>

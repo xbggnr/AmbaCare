@@ -39,15 +39,19 @@ $activeNav = 'riwayat';
 $breadcrumbs = [['label' => 'Portal pasien', 'url' => 'portal/dashboard.php'], ['label' => 'Riwayat']];
 require __DIR__ . '/../app/layout/header.php';
 ?>
-<div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-4">
+<div class="welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
     <div>
+        <div class="small opacity-75 mb-1"><i class="bi bi-clock-history me-1"></i>Portal pasien</div>
         <h1 class="h3 fw-bold mb-1">Riwayat kunjungan</h1>
-        <p class="text-muted small mb-0">Semua kunjungan yang pernah Anda ajukan.</p>
+        <p class="mb-0 opacity-75">Semua kunjungan yang pernah Anda ajukan.</p>
     </div>
-    <a href="<?= e(url('portal/ajukan.php')) ?>" class="btn btn-primary fw-semibold">+ Ajukan kunjungan</a>
+    <a href="<?= e(url('portal/ajukan.php')) ?>" class="btn btn-light-cta"><i class="bi bi-plus-lg me-1"></i>Ajukan kunjungan</a>
 </div>
 
 <div class="card ambacare-card overflow-hidden">
+    <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-list-ol"></i>Daftar kunjungan</h2>
+    </div>
     <div class="table-responsive">
         <table class="table ambacare-table mb-0">
             <thead>

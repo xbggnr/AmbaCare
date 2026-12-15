@@ -64,14 +64,19 @@ $breadcrumbs = [
 ];
 require __DIR__ . '/../app/layout/header.php';
 ?>
-<div class="mb-3">
-    <a href="<?= e(url('portal/dashboard.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">‹ Dashboard</a>
-    <h1 class="h3 fw-bold mt-2 mb-1">Ajukan kunjungan</h1>
-    <p class="text-muted small mb-0">Pilih tanggal, pilih jadwal dokter yang tersedia, lalu tuliskan keluhan Anda.</p>
+<div class="welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div>
+        <div class="small opacity-75 mb-1"><i class="bi bi-clipboard2-plus me-1"></i>Portal pasien</div>
+        <h1 class="h3 fw-bold mb-1">Ajukan kunjungan</h1>
+        <p class="mb-0 opacity-75">Pilih tanggal, pilih jadwal dokter yang tersedia, lalu tuliskan keluhan Anda.</p>
+    </div>
 </div>
 
-<div class="card ambacare-card" style="max-width: 640px;">
-    <div class="card-body p-4">
+<div class="card ambacare-card" style="max-width: 720px;">
+    <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+        <h2 class="h6 fw-bold mb-0"><i class="bi bi-clipboard2-pulse"></i>Formulir kunjungan</h2>
+    </div>
+    <div class="card-body p-3 p-md-4">
         <?= render_errors($errors) ?>
 
         <form method="post" action="<?= e(url('portal/ajukan.php')) ?>" class="needs-validation" novalidate>
