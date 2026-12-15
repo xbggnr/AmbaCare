@@ -245,7 +245,7 @@ function render_error_page(int $code, string $title, string $message, string $ba
     $breadcrumbs = [['label' => 'Ruang kerja', 'url' => 'dashboard.php'], ['label' => (string) $code]];
     $activeNav = '';
     require __DIR__ . '/layout/header.php';
-    echo '<div class="card border-0 shadow-sm akucare-card"><div class="card-body p-4">';
+    echo '<div class="card border-0 shadow-sm ambacare-card"><div class="card-body p-4">';
     echo '<span class="badge bg-danger-subtle text-danger mb-2">HTTP ' . e($code) . '</span>';
     echo '<h1 class="h4 mb-2">' . e($title) . '</h1>';
     echo '<p class="text-muted mb-4">' . e($message) . '</p>';
@@ -397,7 +397,7 @@ function render_errors(array $errors): string
     if (empty($errors)) {
         return '';
     }
-    $html = '<div class="alert akucare-alert-danger py-2 px-3 small mb-3"><ul class="mb-0 ps-3">';
+    $html = '<div class="alert ambacare-alert-danger py-2 px-3 small mb-3"><ul class="mb-0 ps-3">';
     foreach ($errors as $err) {
         $html .= '<li>' . e($err) . '</li>';
     }
@@ -413,7 +413,7 @@ function render_pagination(array $pager, string $path, array $queryParams, strin
         return url($path . '?' . http_build_query($params));
     };
 
-    $html = '<div class="card-footer bg-white border-top akucare-border-light py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">';
+    $html = '<div class="card-footer bg-white border-top ambacare-border-light py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">';
     $html .= '<div class="small text-muted">Menampilkan ' . e($pager['from']) . '–' . e($pager['to']) . ' dari ' . e($pager['total']) . ' ' . e($unitLabel) . '</div>';
     $html .= '<nav aria-label="Navigasi halaman"><ul class="pagination pagination-sm mb-0">';
     $prevDisabled = $pager['page'] <= 1 ? ' disabled' : '';

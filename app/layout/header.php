@@ -43,13 +43,14 @@ if ($userRole === 'pasien') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= e(url('assets/css/app.css')) ?>" rel="stylesheet">
 </head>
-<body class="akucare-body">
+<body class="ambacare-body">
 <?php if ($layoutMode === 'public'): ?>
-<header class="akucare-public-nav sticky-top">
+<header class="ambacare-public-nav sticky-top">
     <div class="container py-2 d-flex align-items-center justify-content-between gap-3">
-        <a href="<?= e(url('index.php')) ?>" class="akucare-brand text-decoration-none">
+        <a href="<?= e(url('index.php')) ?>" class="ambacare-brand text-decoration-none">
             <span class="brand-mark" aria-hidden="true">+</span>
             <span>
                 <span class="brand-title"><?= e(APP_NAME) ?></span>
@@ -57,7 +58,7 @@ if ($userRole === 'pasien') {
             </span>
         </a>
         <div class="d-flex align-items-center gap-3 gap-md-4">
-            <nav class="d-none d-md-flex align-items-center gap-4 akucare-public-links">
+            <nav class="d-none d-md-flex align-items-center gap-4 ambacare-public-links">
                 <a href="#layanan">Layanan</a>
                 <a href="#jadwal">Jadwal praktik</a>
                 <a href="#darurat">Darurat</a>
@@ -84,10 +85,10 @@ $roleLabel = match($userRole) {
 };
 $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
 ?>
-<div class="akucare-shell">
-    <aside class="akucare-sidebar d-none d-lg-flex flex-column">
+<div class="ambacare-shell">
+    <aside class="ambacare-sidebar d-none d-lg-flex flex-column">
         <div class="p-3 pb-2">
-            <a href="<?= e(url($brandHref)) ?>" class="akucare-brand text-decoration-none">
+            <a href="<?= e(url($brandHref)) ?>" class="ambacare-brand text-decoration-none">
                 <span class="brand-mark" aria-hidden="true">+</span>
                 <span>
                     <span class="brand-title"><?= e(APP_NAME) ?></span>
@@ -100,20 +101,20 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
             <nav class="nav flex-column gap-1">
                 <?php foreach ($navItems as $item): ?>
                     <a href="<?= e(url($item['url'])) ?>"
-                       class="akucare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
+                       class="ambacare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
                         <span><?= e($item['label']) ?></span>
                     </a>
                 <?php endforeach; ?>
             </nav>
         </div>
-        <div class="mt-auto p-3 border-top akucare-border-light small text-muted">
+        <div class="mt-auto p-3 border-top ambacare-border-light small text-muted">
             <a href="<?= e(url('index.php')) ?>" class="text-decoration-none text-muted">Lihat beranda publik</a>
         </div>
     </aside>
 
-    <div class="offcanvas offcanvas-start d-lg-none akucare-mobile-drawer" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
-        <div class="offcanvas-header border-bottom akucare-border-light">
-            <div class="akucare-brand" id="mobileNavLabel">
+    <div class="offcanvas offcanvas-start d-lg-none ambacare-mobile-drawer" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+        <div class="offcanvas-header border-bottom ambacare-border-light">
+            <div class="ambacare-brand" id="mobileNavLabel">
                 <span class="brand-mark" aria-hidden="true">+</span>
                 <span>
                     <span class="brand-title"><?= e(APP_NAME) ?></span>
@@ -123,11 +124,11 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="offcanvas">× Tutup</button>
         </div>
         <div class="offcanvas-body d-flex flex-column">
-            <div class="akucare-user-pill mb-3"><?= e($userDisplay) ?></div>
+            <div class="ambacare-user-pill mb-3"><?= e($userDisplay) ?></div>
             <nav class="nav flex-column gap-1 mb-4">
                 <?php foreach ($navItems as $item): ?>
                     <a href="<?= e(url($item['url'])) ?>"
-                       class="akucare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
+                       class="ambacare-nav-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
                         <span><?= e($item['label']) ?></span>
                     </a>
                 <?php endforeach; ?>
@@ -143,14 +144,14 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
         </div>
     </div>
 
-    <div class="akucare-content-wrap">
-        <header class="akucare-topbar">
+    <div class="ambacare-content-wrap">
+        <header class="ambacare-topbar">
             <div class="d-flex align-items-center justify-content-between gap-2 w-100">
                 <div class="d-flex align-items-center gap-2 d-lg-none">
                     <button class="btn btn-sm btn-outline-secondary px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Buka menu">
                         ☰
                     </button>
-                    <a href="<?= e(url($brandHref)) ?>" class="akucare-brand text-decoration-none">
+                    <a href="<?= e(url($brandHref)) ?>" class="ambacare-brand text-decoration-none">
                         <span class="brand-mark brand-mark-sm" aria-hidden="true">+</span>
                         <span class="brand-title fs-6"><?= e(APP_NAME) ?></span>
                     </a>
@@ -172,7 +173,7 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
                 </nav>
 
                 <div class="dropdown">
-                    <button class="btn btn-sm akucare-account-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <button class="btn btn-sm ambacare-account-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <span class="d-none d-sm-inline"><?= e($userDisplay) ?></span>
                         <span class="d-sm-none"><?= e($authUser['nama'] ?? 'Akun') ?></span>
                     </button>
@@ -190,12 +191,12 @@ $userDisplay = ($authUser['nama'] ?? 'Pengguna') . ' · ' . $roleLabel;
             </div>
         </header>
 
-        <main class="akucare-main">
+        <main class="ambacare-main">
             <?php if ($flash): ?>
                 <?php
                 $alertClass = match ($flash['type']) {
-                    'success' => 'alert-success akucare-alert-success',
-                    'danger' => 'alert-danger akucare-alert-danger',
+                    'success' => 'alert-success ambacare-alert-success',
+                    'danger' => 'alert-danger ambacare-alert-danger',
                     'warning' => 'alert-warning',
                     default => 'alert-info',
                 };

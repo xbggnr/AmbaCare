@@ -47,8 +47,8 @@ require __DIR__ . '/../app/layout/header.php';
 
 <div class="row g-3 mb-3">
     <div class="col-lg-7">
-        <div class="card akucare-card h-100">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4">
+        <div class="card ambacare-card h-100">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
                 <h2 class="h6 fw-bold mb-0">Informasi klinik</h2>
             </div>
             <div class="card-body p-3 p-md-4">
@@ -72,8 +72,8 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 
     <div class="col-lg-5">
-        <div class="card akucare-card h-100">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4">
+        <div class="card ambacare-card h-100">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
                 <h2 class="h6 fw-bold mb-0">Data diri</h2>
             </div>
             <div class="card-body p-3 p-md-4">
@@ -91,7 +91,7 @@ require __DIR__ . '/../app/layout/header.php';
                 </div>
                 <div class="d-flex justify-content-between align-items-center mt-3">
                     <span class="small text-muted">Gol. darah: <?= e($pasien['golongan_darah'] ?: '-') ?> · Alergi: <?= e($pasien['alergi'] ?: '-') ?></span>
-                    <a href="<?= e(url('portal/profil.php')) ?>" class="akucare-action-link">Ubah</a>
+                    <a href="<?= e(url('portal/profil.php')) ?>" class="ambacare-action-link">Ubah</a>
                 </div>
             </div>
         </div>
@@ -100,8 +100,8 @@ require __DIR__ . '/../app/layout/header.php';
 
 <div class="row g-3">
     <div class="col-lg-7">
-        <div class="card akucare-card h-100 overflow-hidden">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
+        <div class="card ambacare-card h-100 overflow-hidden">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
                 <h2 class="h6 fw-bold mb-0">Kunjungan aktif Anda</h2>
                 <a href="<?= e(url('portal/riwayat.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">Riwayat lengkap</a>
             </div>
@@ -112,7 +112,7 @@ require __DIR__ . '/../app/layout/header.php';
                 </div>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table akucare-table mb-0">
+                    <table class="table ambacare-table mb-0">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>
@@ -141,8 +141,8 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 
     <div class="col-lg-5">
-        <div class="card akucare-card h-100">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
+        <div class="card ambacare-card h-100">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
                 <h2 class="h6 fw-bold mb-0">Jadwal praktik hari ini</h2>
                 <a href="<?= e(url('portal/jadwal.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">Semua jadwal</a>
             </div>
@@ -152,7 +152,7 @@ require __DIR__ . '/../app/layout/header.php';
                 <?php else: ?>
                     <div class="d-flex flex-column gap-2">
                         <?php foreach ($jadwalHariIni as $j): ?>
-                            <div class="border akucare-border-light rounded-3 p-3 bg-light-subtle">
+                            <div class="border ambacare-border-light rounded-3 p-3 bg-light-subtle">
                                 <div class="fw-bold text-navy"><?= e($j['nama_dokter']) ?></div>
                                 <div class="small text-muted mb-1"><?= e($j['spesialisasi']) ?></div>
                                 <div class="small">

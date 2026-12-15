@@ -52,7 +52,7 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Perbarui kata sandi akun yang sedang digunakan.</p>
 </div>
 
-<div class="card akucare-card" style="max-width: 540px;">
+<div class="card ambacare-card" style="max-width: 540px;">
     <div class="card-body p-4">
         <?= render_errors($errors) ?>
 

@@ -24,10 +24,10 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Jadwal dokter aktif, diurutkan berdasarkan hari dan jam.</p>
 </div>
 
-<div class="card akucare-card overflow-hidden">
+<div class="card ambacare-card overflow-hidden">
     <div class="small text-muted d-md-none px-3 pt-2">Geser tabel untuk melihat kolom lain →</div>
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>Hari</th>

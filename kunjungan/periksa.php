@@ -80,7 +80,7 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Catat hasil pemeriksaan sesuai instruksi dokter.</p>
 </div>
 
-<div class="card akucare-card mb-3">
+<div class="card ambacare-card mb-3">
     <div class="card-body p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h4 fw-bold mb-0">
@@ -121,7 +121,7 @@ require __DIR__ . '/../app/layout/header.php';
 </div>
 
 <?php if ($visit['status'] === 'menunggu'): ?>
-    <div class="card akucare-card">
+    <div class="card ambacare-card">
         <div class="card-body p-4">
             <h2 class="h5 fw-bold mb-2">Mulai pemeriksaan</h2>
             <p class="text-muted small mb-4">Diagnosis dan tindakan dapat diisi setelah status menjadi Diperiksa.</p>
@@ -141,7 +141,7 @@ require __DIR__ . '/../app/layout/header.php';
         </div>
     </div>
 <?php elseif ($visit['status'] === 'diperiksa'): ?>
-    <div class="card akucare-card">
+    <div class="card ambacare-card">
         <div class="card-body p-4">
             <?= render_errors($errors) ?>
 
@@ -184,7 +184,7 @@ require __DIR__ . '/../app/layout/header.php';
         </div>
     </div>
 <?php else: ?>
-    <div class="card akucare-card">
+    <div class="card ambacare-card">
         <div class="card-body p-4">
             <h2 class="h5 fw-bold mb-3">Ringkasan hasil kunjungan</h2>
             <div class="row g-3">

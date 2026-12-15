@@ -39,7 +39,7 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Lihat identitas pasien dan riwayat kunjungan klinik.</p>
 </div>
 
-<div class="card akucare-card mb-4">
+<div class="card ambacare-card mb-4">
     <div class="card-body p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h2 class="h4 fw-bold mb-0"><?= e($pasien['nama']) ?></h2>
@@ -92,12 +92,12 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 </div>
 
-<div class="card akucare-card overflow-hidden">
-    <div class="card-header bg-white border-bottom akucare-border-light py-3 px-4">
+<div class="card ambacare-card overflow-hidden">
+    <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-4">
         <h2 class="h6 fw-bold mb-0">Riwayat kunjungan</h2>
     </div>
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>Tanggal</th>
@@ -122,7 +122,7 @@ require __DIR__ . '/../app/layout/header.php';
                             <td class="text-muted"><?= e($row['keluhan']) ?></td>
                             <td><?= status_badge($row['status']) ?></td>
                             <td>
-                                <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Lihat</a>
+                                <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Lihat</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>

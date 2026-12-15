@@ -104,7 +104,7 @@ require __DIR__ . '/../app/layout/header.php';
         <p class="text-muted small mb-0">Informasi identitas Anda yang tersimpan di klinik.</p>
     </div>
 
-    <div class="card akucare-card" style="max-width: 720px;">
+    <div class="card ambacare-card" style="max-width: 720px;">
         <div class="card-body p-4">
             <div class="d-flex justify-content-end mb-3">
                 <a href="<?= e(url('portal/profil.php?edit=1')) ?>" class="btn btn-primary btn-sm fw-semibold">Edit data diri</a>
@@ -163,7 +163,7 @@ require __DIR__ . '/../app/layout/header.php';
         </p>
     </div>
 
-    <div class="card akucare-card" style="max-width: 720px;">
+    <div class="card ambacare-card" style="max-width: 720px;">
         <div class="card-body p-4">
             <?= render_errors($errors) ?>
 

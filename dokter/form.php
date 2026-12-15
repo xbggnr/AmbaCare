@@ -103,7 +103,7 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Isi data dokter yang bertugas di klinik.</p>
 </div>
 
-<div class="card akucare-card">
+<div class="card ambacare-card">
     <div class="card-body p-4">
         <?= render_errors($errors) ?>
 

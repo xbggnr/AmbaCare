@@ -50,7 +50,7 @@ require __DIR__ . '/../app/layout/header.php';
     <?php endif; ?>
 </div>
 
-<div class="card akucare-card mb-3">
+<div class="card ambacare-card mb-3">
     <div class="card-body p-3">
         <form method="get" action="<?= e(url('jadwal/index.php')) ?>" class="row g-2 align-items-center">
             <div class="col-12 col-md">
@@ -76,10 +76,10 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 </div>
 
-<div class="card akucare-card overflow-hidden">
+<div class="card ambacare-card overflow-hidden">
     <div class="small text-muted d-md-none px-3 pt-2">Geser tabel untuk melihat kolom lain →</div>
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>Hari</th>
@@ -116,9 +116,9 @@ require __DIR__ . '/../app/layout/header.php';
                             <?php if (is_admin()): ?>
                                 <td class="text-nowrap">
                                     <div class="d-inline-flex align-items-center gap-2">
-                                        <a href="<?= e(url('jadwal/form.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Edit</a>
+                                        <a href="<?= e(url('jadwal/form.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Edit</a>
                                         <button type="button"
-                                                class="akucare-action-danger"
+                                                class="ambacare-action-danger"
                                                 data-confirm-url="<?= e(url('jadwal/delete.php?id=' . (int) $row['id'])) ?>"
                                                 data-confirm-title="Hapus jadwal?"
                                                 data-confirm-message="Hapus jadwal <?= e($row['nama_dokter']) ?> hari <?= e(hari_nama((int) $row['hari'])) ?> (<?= e(format_jam($row['jam_mulai'], $row['jam_selesai'])) ?>)? Data yang dihapus tidak dapat dikembalikan.">

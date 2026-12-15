@@ -1,10 +1,17 @@
 <?php $layoutMode = $layoutMode ?? 'app'; ?>
 <?php if ($layoutMode === 'public'): ?>
 </main>
-<footer class="akucare-public-footer py-3 mt-4">
-    <div class="container small d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <span><?= e(APP_NAME) ?> · <?= e(APP_TAGLINE) ?></span>
-        <span class="opacity-75">Sistem Informasi Manajemen Klinik</span>
+<footer class="ambacare-public-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="brand-mark brand-mark-sm">+</span><strong class="fs-5" style="font-family:'Plus Jakarta Sans',sans-serif">AmbaCare</strong></div>
+                <p class="small opacity-75 mb-0" style="max-width:340px">Sistem informasi manajemen klinik untuk pendaftaran, jadwal praktik, dan rekam kunjungan pasien.</p>
+            </div>
+            <div class="col-6 col-md-3"><h6 class="mb-3">Menu</h6><div class="d-flex flex-column gap-2 small"><a href="#layanan">Layanan</a><a href="#jadwal">Jadwal praktik</a><a href="#darurat">Darurat</a></div></div>
+            <div class="col-6 col-md-4"><h6 class="mb-3">Darurat</h6><div class="d-flex flex-column gap-2 small"><a href="tel:119"><i class="bi bi-telephone me-1"></i>Medis · 119</a><a href="tel:112"><i class="bi bi-telephone me-1"></i>Darurat · 112</a></div></div>
+        </div>
+        <div class="footer-bottom small d-flex flex-wrap justify-content-between gap-2 opacity-75"><span>&copy; 2026 AmbaCare</span><span>Sistem Informasi Manajemen Klinik</span></div>
     </div>
 </footer>
 <?php elseif ($layoutMode === 'auth'): ?>
@@ -16,7 +23,7 @@
 
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content akucare-card border-0 shadow">
+        <div class="modal-content ambacare-card border-0 shadow">
             <div class="modal-header border-0 pb-1">
                 <h5 class="modal-title fw-bold text-navy" id="confirmModalLabel">Konfirmasi hapus</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>

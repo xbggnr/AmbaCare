@@ -47,9 +47,9 @@ require __DIR__ . '/../app/layout/header.php';
     <a href="<?= e(url('portal/ajukan.php')) ?>" class="btn btn-primary fw-semibold">+ Ajukan kunjungan</a>
 </div>
 
-<div class="card akucare-card overflow-hidden">
+<div class="card ambacare-card overflow-hidden">
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>Tanggal</th>
@@ -97,7 +97,7 @@ require __DIR__ . '/../app/layout/header.php';
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="action" value="batal">
                                         <input type="hidden" name="id" value="<?= e($row['id']) ?>">
-                                        <button type="submit" class="akucare-action-danger">Batalkan</button>
+                                        <button type="submit" class="ambacare-action-danger">Batalkan</button>
                                     </form>
                                 <?php else: ?>
                                     <span class="text-muted small">—</span>

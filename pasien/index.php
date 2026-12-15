@@ -34,7 +34,7 @@ require __DIR__ . '/../app/layout/header.php';
     <a href="<?= e(url('pasien/form.php')) ?>" class="btn btn-primary fw-semibold">+ Tambah pasien</a>
 </div>
 
-<div class="card akucare-card mb-3">
+<div class="card ambacare-card mb-3">
     <div class="card-body p-3">
         <form method="get" action="<?= e(url('pasien/index.php')) ?>" class="row g-2 align-items-center">
             <div class="col-12 col-md">
@@ -52,10 +52,10 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 </div>
 
-<div class="card akucare-card overflow-hidden">
+<div class="card ambacare-card overflow-hidden">
     <div class="small text-muted d-md-none px-3 pt-2">Geser tabel untuk melihat kolom lain →</div>
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>No. RM</th>
@@ -84,11 +84,11 @@ require __DIR__ . '/../app/layout/header.php';
                             <td class="text-muted"><?= e($row['no_hp']) ?></td>
                             <td class="text-nowrap">
                                 <div class="d-inline-flex align-items-center gap-2">
-                                    <a href="<?= e(url('pasien/detail.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Detail</a>
-                                    <a href="<?= e(url('pasien/form.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Edit</a>
+                                    <a href="<?= e(url('pasien/detail.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Detail</a>
+                                    <a href="<?= e(url('pasien/form.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Edit</a>
                                     <?php if (is_admin()): ?>
                                         <button type="button"
-                                                class="akucare-action-danger"
+                                                class="ambacare-action-danger"
                                                 data-confirm-url="<?= e(url('pasien/delete.php?id=' . (int) $row['id'])) ?>"
                                                 data-confirm-title="Hapus pasien?"
                                                 data-confirm-message="Hapus <?= e($row['nama']) ?> (<?= e($rm) ?>) dari daftar pasien? Data yang dihapus tidak dapat dikembalikan.">

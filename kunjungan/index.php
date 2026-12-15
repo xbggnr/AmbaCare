@@ -62,7 +62,7 @@ require __DIR__ . '/../app/layout/header.php';
     <a href="<?= e(url('kunjungan/form.php')) ?>" class="btn btn-primary fw-semibold">+ Daftarkan kunjungan</a>
 </div>
 
-<div class="card akucare-card mb-3">
+<div class="card ambacare-card mb-3">
     <div class="card-body p-3">
         <form method="get" action="<?= e(url('kunjungan/index.php')) ?>" class="row g-2 align-items-center">
             <div class="col-12 col-md">
@@ -91,10 +91,10 @@ require __DIR__ . '/../app/layout/header.php';
     </div>
 </div>
 
-<div class="card akucare-card overflow-hidden">
+<div class="card ambacare-card overflow-hidden">
     <div class="small text-muted d-md-none px-3 pt-2">Geser tabel untuk melihat kolom lain →</div>
     <div class="table-responsive">
-        <table class="table akucare-table mb-0">
+        <table class="table ambacare-table mb-0">
             <thead>
                 <tr>
                     <th>Tanggal</th>
@@ -128,14 +128,14 @@ require __DIR__ . '/../app/layout/header.php';
                             <td class="text-nowrap">
                                 <div class="d-inline-flex align-items-center gap-2">
                                     <?php if (in_array($row['status'], ['menunggu', 'diperiksa'], true)): ?>
-                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Periksa</a>
-                                        <a href="<?= e(url('kunjungan/form.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Edit</a>
+                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Periksa</a>
+                                        <a href="<?= e(url('kunjungan/form.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Edit</a>
                                     <?php else: ?>
-                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">Lihat</a>
+                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">Lihat</a>
                                     <?php endif; ?>
                                     <?php if ($row['status'] === 'batal' && is_admin()): ?>
                                         <button type="button"
-                                                class="akucare-action-danger"
+                                                class="ambacare-action-danger"
                                                 data-confirm-url="<?= e(url('kunjungan/delete.php?id=' . (int) $row['id'])) ?>"
                                                 data-confirm-title="Hapus kunjungan?"
                                                 data-confirm-message="Hapus data kunjungan <?= e($row['nama_pasien']) ?> tanggal <?= e(format_tanggal($row['tanggal'])) ?>? Data yang dihapus tidak dapat dikembalikan.">

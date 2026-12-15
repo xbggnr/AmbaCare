@@ -70,7 +70,7 @@ require __DIR__ . '/../app/layout/header.php';
     <p class="text-muted small mb-0">Pilih tanggal, pilih jadwal dokter yang tersedia, lalu tuliskan keluhan Anda.</p>
 </div>
 
-<div class="card akucare-card" style="max-width: 640px;">
+<div class="card ambacare-card" style="max-width: 640px;">
     <div class="card-body p-4">
         <?= render_errors($errors) ?>
 

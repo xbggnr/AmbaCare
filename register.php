@@ -67,9 +67,9 @@ $layoutMode = 'auth';
 $pageTitle = 'Daftar Akun - ' . APP_NAME;
 require __DIR__ . '/app/layout/header.php';
 ?>
-<div class="card akucare-card shadow-sm akucare-login-card">
+<div class="card ambacare-card shadow-sm ambacare-login-card">
     <div class="card-body p-4 p-md-5">
-        <div class="akucare-brand mb-4">
+        <div class="ambacare-brand mb-4">
             <span class="brand-mark" aria-hidden="true">+</span>
             <span>
                 <span class="brand-title"><?= e(APP_NAME) ?></span>

@@ -63,70 +63,80 @@ $activeNav = 'dashboard';
 $breadcrumbs = [['label' => 'Ruang kerja'], ['label' => 'Dashboard']];
 require __DIR__ . '/app/layout/header.php';
 ?>
-<div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-4">
+<div class="welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
     <div>
-        <h1 class="h3 fw-bold mb-1">Dashboard</h1>
-        <p class="text-muted small mb-0"><?= e(format_tanggal($today, true)) ?> · Ringkasan operasional klinik</p>
+        <div class="small opacity-75 mb-1"><i class="bi bi-calendar3 me-1"></i><?= e(format_tanggal($today, true)) ?></div>
+        <h1 class="h3 fw-bold mb-1">Halo, <?= e(explode(' ', trim((string) ($authUser['nama'] ?? 'Pengguna')))[0]) ?>!</h1>
+        <p class="mb-0 opacity-75">Ringkasan operasional klinik hari ini.</p>
     </div>
-    <a href="<?= e(url('kunjungan/form.php')) ?>" class="btn btn-primary fw-semibold">+ Daftarkan kunjungan</a>
+    <a href="<?= e(url('kunjungan/form.php')) ?>" class="btn btn-light-cta"><i class="bi bi-plus-lg me-1"></i>Daftarkan kunjungan</a>
 </div>
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-xl-3">
-        <div class="card akucare-card h-100">
+        <div class="card ambacare-card kpi-card  h-100">
             <div class="card-body p-3">
-                <div class="kpi-value mb-1"><?= e($totalPasien) ?></div>
-                <div class="kpi-label">Total pasien</div>
+                <span class="icon-chip"><i class="bi bi-people-fill"></i></span>
+                <div>
+                    <div class="kpi-value mb-1"><?= e($totalPasien) ?></div>
+                    <div class="kpi-label">Total pasien</div>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
-        <div class="card akucare-card h-100">
+        <div class="card ambacare-card kpi-card k-teal h-100">
             <div class="card-body p-3">
-                <div class="kpi-value mb-1"><?= e($dokterAktif) ?></div>
-                <div class="kpi-label">Dokter aktif</div>
+                <span class="icon-chip"><i class="bi bi-person-badge-fill"></i></span>
+                <div>
+                    <div class="kpi-value mb-1"><?= e($dokterAktif) ?></div>
+                    <div class="kpi-label">Dokter aktif</div>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
-        <div class="card akucare-card h-100">
+        <div class="card ambacare-card kpi-card k-violet h-100">
             <div class="card-body p-3">
-                <div class="kpi-value mb-1"><?= e($jadwalHariIniCount) ?></div>
-                <div class="kpi-label">Jadwal hari ini</div>
+                <span class="icon-chip"><i class="bi bi-calendar2-week-fill"></i></span>
+                <div>
+                    <div class="kpi-value mb-1"><?= e($jadwalHariIniCount) ?></div>
+                    <div class="kpi-label">Jadwal hari ini</div>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
-        <div class="card akucare-card h-100">
+        <div class="card ambacare-card kpi-card k-amber h-100">
             <div class="card-body p-3">
-                <div class="kpi-value mb-1"><?= e($kunjunganHariIniCount) ?></div>
-                <div class="kpi-label">Kunjungan hari ini</div>
+                <span class="icon-chip"><i class="bi bi-clipboard2-pulse-fill"></i></span>
+                <div>
+                    <div class="kpi-value mb-1"><?= e($kunjunganHariIniCount) ?></div>
+                    <div class="kpi-label">Kunjungan hari ini</div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card akucare-card mb-4">
-    <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center gap-3 small">
-        <span class="fw-semibold text-navy">Rekap status hari ini</span>
-        <div class="d-flex flex-wrap align-items-center gap-3">
-            <span><?= status_badge('menunggu') ?> <strong class="ms-1"><?= e($rekapStatus['menunggu']) ?></strong></span>
-            <span><?= status_badge('diperiksa') ?> <strong class="ms-1"><?= e($rekapStatus['diperiksa']) ?></strong></span>
-            <span><?= status_badge('selesai') ?> <strong class="ms-1"><?= e($rekapStatus['selesai']) ?></strong></span>
-            <span><?= status_badge('batal') ?> <strong class="ms-1"><?= e($rekapStatus['batal']) ?></strong></span>
-        </div>
+<div class="mb-4">
+    <div class="fw-semibold text-navy small mb-2">Rekap status hari ini</div>
+    <div class="status-recap">
+        <?php foreach (['menunggu', 'diperiksa', 'selesai', 'batal'] as $st): ?>
+            <div class="recap-item"><?= status_badge($st) ?><strong><?= e($rekapStatus[$st]) ?></strong></div>
+        <?php endforeach; ?>
     </div>
 </div>
 
 <div class="row g-3">
     <div class="col-lg-8">
-        <div class="card akucare-card h-100 overflow-hidden">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold mb-0">Antrian hari ini</h2>
+        <div class="card ambacare-card h-100 overflow-hidden">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4 d-flex justify-content-between align-items-center">
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-list-ol"></i>Antrian hari ini</h2>
                 <a href="<?= e(url('kunjungan/index.php')) ?>" class="small text-decoration-none fw-medium" style="color: var(--blue);">Lihat semua</a>
             </div>
             <div class="table-responsive">
-                <table class="table akucare-table mb-0">
+                <table class="table ambacare-table mb-0">
                     <thead>
                         <tr>
                             <th>No.</th>
@@ -156,7 +166,7 @@ require __DIR__ . '/app/layout/header.php';
                                     <td><?= status_badge($row['status']) ?></td>
                                     <td>
                                         <?php $aksiLabel = in_array($row['status'], ['menunggu', 'diperiksa'], true) ? 'Periksa' : 'Lihat'; ?>
-                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="akucare-action-link">
+                                        <a href="<?= e(url('kunjungan/periksa.php?id=' . (int) $row['id'])) ?>" class="ambacare-action-link">
                                             <?= e($aksiLabel) ?>
                                         </a>
                                     </td>
@@ -170,9 +180,9 @@ require __DIR__ . '/app/layout/header.php';
     </div>
 
     <div class="col-lg-4">
-        <div class="card akucare-card h-100">
-            <div class="card-header bg-white border-bottom akucare-border-light py-3 px-3 px-md-4">
-                <h2 class="h6 fw-bold mb-0">Dokter hari ini</h2>
+        <div class="card ambacare-card h-100">
+            <div class="card-header bg-white border-bottom ambacare-border-light py-3 px-3 px-md-4">
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-person-badge"></i>Dokter hari ini</h2>
             </div>
             <div class="card-body p-3">
                 <?php if (empty($dokterHariIni)): ?>
@@ -180,13 +190,14 @@ require __DIR__ . '/app/layout/header.php';
                 <?php else: ?>
                     <div class="d-flex flex-column gap-2">
                         <?php foreach ($dokterHariIni as $doc): ?>
-                            <div class="border akucare-border-light rounded-3 p-3 bg-light-subtle">
-                                <div class="fw-bold text-navy"><?= e($doc['nama_dokter']) ?></div>
-                                <div class="small text-muted mb-1">
-                                    <?= e(format_jam($doc['jam_mulai'], $doc['jam_selesai'])) ?> · <?= e($doc['ruangan']) ?>
-                                </div>
-                                <div class="small fw-semibold" style="color: var(--blue);">
-                                    <?= e($doc['terisi']) ?> dari <?= e($doc['kuota']) ?> terisi
+                            <?php $pct = (int) $doc['kuota'] > 0 ? min(100, (int) round(((int) $doc['terisi'] / (int) $doc['kuota']) * 100)) : 0; ?>
+                            <div class="doc-card">
+                                <div class="doc-avatar"><?= e(strtoupper(substr(preg_replace('/^dr\.?\s*/i', '', (string) $doc['nama_dokter']), 0, 1))) ?></div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold text-navy"><?= e($doc['nama_dokter']) ?></div>
+                                    <div class="small text-muted"><?= e(format_jam($doc['jam_mulai'], $doc['jam_selesai'])) ?> · <?= e($doc['ruangan']) ?></div>
+                                    <div class="quota-bar"><span style="width: <?= $pct ?>%"></span></div>
+                                    <div class="small fw-semibold mt-1" style="color: var(--blue);"><?= e($doc['terisi']) ?> dari <?= e($doc['kuota']) ?> terisi</div>
                                 </div>
                             </div>
                         <?php endforeach; ?>
